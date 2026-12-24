@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BOOTH・note・Zenn・Brain・ココナラ・BASEの手数料と実質手取りを一括比較できる無料シミュレーター（2026年12月最新基準）。簡易20万円ライン判定ツール付き。">
+<link rel="canonical" href="https://bataboru-web.github.io/creator-fee-calc-lite-2026/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="販路別 手数料＆手取り一括比較シミュレーター（2026年12月最新｜無料）">
+<meta property="og:description" content="BOOTH（5.6%+45円）・note・Zenn・Brain・ココナラ・BASEの手数料と手取り・簡易20万円ラインをブラウザだけで即比較。登録不要・データ送信なし。">
+<meta property="og:url" content="https://bataboru-web.github.io/creator-fee-calc-lite-2026/">
+<meta property="og:image" content="https://bataboru-web.github.io/creator-fee-calc-lite-2026/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="販路別 手数料＆手取り一括比較シミュレーター（2026年12月最新｜無料）">
+<meta name="twitter:description" content="BOOTH・note・Zenn・Brain・ココナラ・BASEの手数料と手取り・簡易20万円ラインを即比較。登録不要・完全ローカル動作。">
+<meta name="twitter:image" content="https://bataboru-web.github.io/creator-fee-calc-lite-2026/og-image.png">
+<title>販路別 手数料＆手取り一括比較シミュレーター（無料お試し版｜2026年最新）</title>
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-sub: #F1F3F6;
+    --ink: #17212B;
+    --ink-2: #43505E;
+    --ink-3: #687584;
+    --border: #DCE1E7;
+    --border-strong: #C2CAD4;
+    --teal: #0F6A5B;
+    --teal-hover: #0B5246;
+    --teal-soft: #E7F3F0;
+    --teal-border: #B5DBD3;
+    --amber: #B45309;
+    --amber-soft: #FEF4E6;
+    --amber-border: #F2CE9E;
+    --shadow-sm: 0 1px 2px rgba(23, 33, 43, 0.05);
+    --radius: 10px;
+    --radius-sm: 6px;
+    --font: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', system-ui, -apple-system, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { font-size: 14px; -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--teal);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .badge-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+  .badge-slate { background: var(--surface-sub); color: var(--ink-2); border-color: var(--border); }
+
+  .main {
+    flex: 1;
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 20px 44px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .card-desc {
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .input-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .field input[type="number"],
+  .field select {
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 8px 11px;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    width: 100%;
+  }
+
+  .field input:focus, .field select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(15, 106, 91, 0.12);
+  }
+
+  .preset-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  .preset-pill {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-sub);
+    color: var(--ink-2);
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .preset-pill:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  .options-bar {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+
+  .check-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-2);
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .check-inline input { accent-color: var(--teal); width: 15px; height: 15px; }
+
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .kpi.teal {
+    border-color: var(--teal-border);
+    background: #F4FAF8;
+  }
+
+  .kpi-label { font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 3px 0 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi.teal .kpi-val { color: var(--teal); }
+  .kpi-sub { font-size: 11px; color: var(--ink-3); }
+
+  /* Comparison Table */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: var(--surface);
+  }
+
+  th {
+    background: var(--surface-sub);
+    color: var(--ink-2);
+    font-weight: 600;
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 10px 11px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.best-row { background: #F4FAF8; }
+
+  th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .formula-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  .bar-cell { min-width: 140px; }
+
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: #64748B;
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  .best-row .bar-fill { background: var(--teal); }
+
+  /* 20万円ライン判定 */
+  .judge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0 6px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    transition: width 0.25s ease;
+  }
+  .progress-fill.amber { background: var(--amber); }
+
+  /* Subtle Upgrade Box */
+  .upgrade-card {
+    background: #FAFBFB;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-top: 16px;
+  }
+
+  .upgrade-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .upgrade-card h2 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 18px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin: 10px 0 12px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .feature-grid li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .feature-grid li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  .upgrade-note {
+    font-size: 12px;
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .footer {
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 14px 20px 28px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .header-inner { padding: 14px; }
+    .main { padding: 14px 12px 36px; }
+    .card { padding: 14px; }
+    .input-grid, .summary-strip, .judge-grid, .feature-grid { grid-template-columns: 1fr; }
+    .kpi-val { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">無料</div>
+      <div>
+        <h1>販路別 手数料＆手取り一括比較シミュレーター</h1>
+        <p>BOOTH・note・Zenn・Brain・ココナラ・BASE 対応｜2026年12月最新基準・完全オフライン動作</p>
+      </div>
+    </div>
+    <span class="badge badge-slate">無料お試し版（単体ツール）</span>
+  </div>
+</header>
+
+<main class="main">
+  <!-- Input Card -->
+  <section class="card">
+    <h2 class="card-title">価格・販売件数を入力して即時比較</h2>
+    <p class="card-desc">入力した数値はブラウザ内に自動保存されます。BOOTHは2025年10月28日改定後の式（<code>ceil(金額×5.6%+45円)</code>）に対応しています。</p>
+
+    <div class="input-grid">
+      <div class="field">
+        <label for="unitPrice">販売価格（1件あたり・税込 円）</label>
+        <input type="number" id="unitPrice" min="0" step="10" value="1500">
+        <div class="preset-row">
+          <button type="button" class="preset-pill" data-price="500">¥500</button>
+          <button type="button" class="preset-pill" data-price="980">¥980</button>
+          <button type="button" class="preset-pill" data-price="1500">¥1,500</button>
+          <button type="button" class="preset-pill" data-price="3000">¥3,000</button>
+          <button type="button" class="preset-pill" data-price="5000">¥5,000</button>
+          <button type="button" class="preset-pill" data-price="10000">¥10,000</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="monthlyQty">月間想定販売件数（件）</label>
+        <input type="number" id="monthlyQty" min="1" step="1" value="20">
+        <div class="preset-row">
+          <button type="button" class="preset-pill" data-qty="5">5件</button>
+          <button type="button" class="preset-pill" data-qty="10">10件</button>
+          <button type="button" class="preset-pill" data-qty="20">20件</button>
+          <button type="button" class="preset-pill" data-qty="50">50件</button>
+          <button type="button" class="preset-pill" data-qty="100">100件</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="monthlyExpense">月間経費見込（任意・円）</label>
+        <input type="number" id="monthlyExpense" min="0" step="500" value="5000">
+        <span style="font-size:11px;color:var(--ink-3);">ツール代・通信費按分など（簡易20万円ライン判定に反映）</span>
+      </div>
+    </div>
+
+    <div class="options-bar">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+        <label class="check-inline">
+          <input type="checkbox" id="includeTransfer" checked>
+          <span>月1回の振込手数料目安を月間利益から差し引く</span>
+        </label>
+        <label class="check-inline">
+          <input type="checkbox" id="showExtraNote">
+          <span>noteの他決済（PayPal / noteポイント）も表示</span>
+        </label>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <label for="sortMode" style="font-size:12px;color:var(--ink-2);font-weight:600;">並び順：</label>
+        <select id="sortMode" style="font-size:12px;padding:4px 8px;border:1px solid var(--border-strong);border-radius:6px;background:#fff;font-family:var(--font);">
+          <option value="net_desc">手取りが多い順</option>
+          <option value="default">販路の標準順</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Highlight KPIs -->
+  <section class="summary-strip" id="quickKpis"></section>
+
+  <!-- Comparison Table -->
+  <section class="card">
+    <h2 class="card-title">販路別 1件あたり手数料・実質手取り・月間利益 比較</h2>
+    <p class="card-desc">※ 各販路の「1件あたり」手数料を1円単位で計算し、月間売上・月間利益・年間換算（×12か月）をリアルタイム算出します。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>販路 / 計算式</th>
+            <th class="num">1件手数料</th>
+            <th class="num">1件手取り</th>
+            <th class="bar-cell">手取り率</th>
+            <th class="num">月間手取り<span class="formula-sub" id="transferColHint">振込目安控除後</span></th>
+            <th class="num">年間利益目安<span class="formula-sub">経費差引後×12</span></th>
+          </tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--ink-3);margin:10px 0 0;line-height:1.55;">
+      ※ 振込手数料目安：BOOTH（3万円未満200円 / 3万円以上300円 / pixivcoban 0円）、note各決済（270円）、Zenn（350円）、ココナラ（160円）、BASE（250円・2万円未満は事務手数料+500円＝計750円）、Brain（参考275円）。実際の振込条件やキャンペーン・紹介報酬等は各社公式規約をご確認ください。
+    </p>
+  </section>
+
+  <!-- 20万円ライン判定 -->
+  <section class="card">
+    <div class="judge-grid">
+      <div>
+        <h2 class="card-title">簡易 20万円ライン判定ツール</h2>
+        <p class="card-desc" style="margin-bottom:10px;">「今の単価×月間件数」を12か月続けた場合の年間副業所得目安をチェックできます。</p>
+        <div class="field">
+          <label for="judgePlatform">判定する販路を選択</label>
+          <select id="judgePlatform" style="font-size:13px;font-weight:600;"></select>
+        </div>
+      </div>
+      <div id="judgeResult"></div>
+    </div>
+  </section>
+
+  <!-- Subtle, Honest Upgrade Guide -->
+  <section class="upgrade-card" aria-label="完全版のご案内">
+    <div class="upgrade-head">
+      <h2>実際の確定申告準備・年間管理には「完全版」をご活用ください</h2>
+      <span class="badge badge-teal">単一HTML・買い切り・オフライン</span>
+    </div>
+    <p style="margin:0;font-size:12.5px;color:var(--ink-2);">
+      この無料お試し版は「価格設定・販路比較・ざっくり20万円ライン確認」に特化しています。以下の実務機能は<strong>『令和8年分（2026年分）確定申告準備＆利益管理キット（完全版）』</strong>に収録されています。
+    </p>
+    <ul class="feature-grid">
+      <li>年間売上帳（手数料自動計算・手動上書き・月次一括振込）</li>
+      <li>経費帳（12勘定科目・家事按分率スライダー・自動計算）</li>
+      <li>令和8年分税制改正（基礎控除最大104万・給与所得控除74万）</li>
+      <li>インボイス「2割特例（最終年）」vs「3割特例」差額比較</li>
+      <li>CSV取込・出力（UTF-8 BOM付・Excelで文字化けなし）</li>
+      <li>A4印刷 / PDF保存最適化レポート・提出前12項目チェックリスト</li>
+    </ul>
+    <p class="upgrade-note">
+      ※ 完全版は外部通信不要・買い切り形式（サブスクなし）です。本無料ツールでまず使い勝手をお確かめいただき、年末の帳簿集計や確定申告書への転記作業が必要になった際にご検討ください。なお、両ツールとも税理士法に配慮した計算補助ツールであり、個別具体的な税務判断は税理士・所轄税務署へご確認ください。
+    </p>
+  </section>
+</main>
+
+<footer class="footer">
+  販路別 手数料＆手取り一括比較シミュレーター（無料お試し版） ｜ 2026年12月時点公式手数料基準 ｜ データはブラウザ内のみで処理され外部へ送信されません。
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'creator_fee_calc_lite_2026_v1';
+
+  const PLATFORMS = [
+    {
+      id: 'booth',
+      name: 'BOOTH',
+      rule: 'ceil(金額×5.6%+45円) ※2025/10/28改定',
+      core: true,
+      calc: (a) => Math.ceil(a * 0.056 + 45),
+      transferFee: (monthlyNet) => monthlyNet <= 0 ? 0 : (monthlyNet < 30000 ? 200 : 300),
+      transferNote: '3万未満200円/以上300円'
+    },
+    {
+      id: 'note_card',
+      name: 'note（クレカ）',
+      rule: '事務5% ＋ 残額の10%',
+      core: true,
+      calc: (a) => { const p = Math.floor(a * 0.05); return p + Math.floor((a - p) * 0.10); },
+      transferFee: (m) => m > 0 ? 270 : 0,
+      transferNote: '目安270円'
+    },
+    {
+      id: 'note_paypal',
+      name: 'note（PayPal）',
+      rule: '事務6.5% ＋ 残額の10%',
+      core: false,
+      calc: (a) => { const p = Math.floor(a * 0.065); return p + Math.floor((a - p) * 0.10); },
+      transferFee: (m) => m > 0 ? 270 : 0,
+      transferNote: '目安270円'
+    },
+    {
+      id: 'note_paypay',
+      name: 'note（PayPay/Amazon Pay）',
+      rule: '事務7% ＋ 残額の10%',
+      core: true,
+      calc: (a) => { const p = Math.floor(a * 0.07); return p + Math.floor((a - p) * 0.10); },
+      transferFee: (m) => m > 0 ? 270 : 0,
+      transferNote: '目安270円'
+    },
+    {
+      id: 'note_point',
+      name: 'note（noteポイント）',
+      rule: '事務10% ＋ 残額の10%',
+      core: false,
+      calc: (a) => { const p = Math.floor(a * 0.10); return p + Math.floor((a - p) * 0.10); },
+      transferFee: (m) => m > 0 ? 270 : 0,
+      transferNote: '目安270円'
+    },
+    {
+      id: 'note_carrier',
+      name: 'note（携帯キャリア）',
+      rule: '事務15% ＋ 残額の10%',
+      core: true,
+      calc: (a) => { const p = Math.floor(a * 0.15); return p + Math.floor((a - p) * 0.10); },
+      transferFee: (m) => m > 0 ? 270 : 0,
+      transferNote: '目安270円'
+    },
+    {
+      id: 'zenn',
+      name: 'Zenn',
+      rule: '決済3.6% ＋ 残額の10%',
+      core: true,
+      calc: (a) => { const p = Math.floor(a * 0.036); return p + Math.floor((a - p) * 0.10); },
+      transferFee: (m) => m > 0 ? 350 : 0,
+      transferNote: '目安350円'
+    },
+    {
+      id: 'brain',
+      name: 'Brain',
+      rule: '販売手数料12%（通常販売時）',
+      core: true,
+      calc: (a) => Math.floor(a * 0.12),
+      transferFee: (m) => m > 0 ? 275 : 0,
+      transferNote: '目安275円'
+    },
+    {
+      id: 'coconala',
+      name: 'ココナラ',
+      rule: '販売手数料22%',
+      core: true,
+      calc: (a) => Math.floor(a * 0.22),
+      transferFee: (m) => m > 0 ? 160 : 0,
+      transferNote: '目安160円'
+    },
+    {
+      id: 'base',
+      name: 'BASE（スタンダード）',
+      rule: '決済(3.6%+40円) ＋ 利用料3%',
+      core: true,
+      calc: (a) => Math.floor(a * 0.036 + 40) + Math.floor(a * 0.03),
+      transferFee: (m) => m <= 0 ? 0 : (m < 20000 ? 750 : 250),
+      transferNote: '2万以上250円/未満750円'
+    }
+  ];
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function yen(v) {
+    const n = Math.round(Number(v) || 0);
+    return n < 0 ? `-¥${Math.abs(n).toLocaleString('ja-JP')}` : `¥${n.toLocaleString('ja-JP')}`;
+  }
+
+  function saveInputs() {
+    try {
+      const data = {
+        unitPrice: Number(document.getElementById('unitPrice').value) || 0,
+        monthlyQty: Number(document.getElementById('monthlyQty').value) || 1,
+        monthlyExpense: Number(document.getElementById('monthlyExpense').value) || 0,
+        includeTransfer: document.getElementById('includeTransfer').checked,
+        showExtraNote: document.getElementById('showExtraNote').checked,
+        sortMode: document.getElementById('sortMode').value,
+        judgePlatform: document.getElementById('judgePlatform').value
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+
+  function loadInputs() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (Number.isFinite(d.unitPrice)) document.getElementById('unitPrice').value = Math.max(0, Math.floor(d.unitPrice));
+      if (Number.isFinite(d.monthlyQty)) document.getElementById('monthlyQty').value = Math.max(1, Math.floor(d.monthlyQty));
+      if (Number.isFinite(d.monthlyExpense)) document.getElementById('monthlyExpense').value = Math.max(0, Math.floor(d.monthlyExpense));
+      if (typeof d.includeTransfer === 'boolean') document.getElementById('includeTransfer').checked = d.includeTransfer;
+      if (typeof d.showExtraNote === 'boolean') document.getElementById('showExtraNote').checked = d.showExtraNote;
+      if (d.sortMode === 'default' || d.sortMode === 'net_desc') document.getElementById('sortMode').value = d.sortMode;
+      if (d.judgePlatform && PLATFORMS.some(p => p.id === d.judgePlatform)) {
+        document.getElementById('judgePlatform').value = d.judgePlatform;
+      }
+    } catch (_) {}
+  }
+
+  function populateJudgeSelect() {
+    document.getElementById('judgePlatform').innerHTML = PLATFORMS
+      .map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`)
+      .join('');
+    document.getElementById('judgePlatform').value = 'booth';
+  }
+
+  function render() {
+    const price = Math.max(0, Math.floor(Number(document.getElementById('unitPrice').value) || 0));
+    const qty = Math.max(1, Math.floor(Number(document.getElementById('monthlyQty').value) || 1));
+    const monthlyExp = Math.max(0, Math.floor(Number(document.getElementById('monthlyExpense').value) || 0));
+    const incTrf = document.getElementById('includeTransfer').checked;
+    const showExtra = document.getElementById('showExtraNote').checked;
+    const sortMode = document.getElementById('sortMode').value;
+
+    document.getElementById('transferColHint').textContent = incTrf ? '振込目安控除後' : '振込手数料含まず';
+
+    const list = PLATFORMS.filter(p => showExtra || p.core).map(p => {
+      const feeOne = price > 0 ? p.calc(price) : 0;
+      const netOne = price - feeOne;
+      const rate = price > 0 ? (netOne / price) * 100 : 0;
+      const grossMonth = price * qty;
+      const netMonthBeforeTrf = netOne * qty;
+      const trf = incTrf ? p.transferFee(netMonthBeforeTrf) : 0;
+      const netMonth = netMonthBeforeTrf - trf;
+      const profitMonth = netMonth - monthlyExp;
+      const profitYear = profitMonth * 12;
+      return { ...p, feeOne, netOne, rate, grossMonth, trf, netMonth, profitMonth, profitYear };
+    });
+
+    const maxNetOne = Math.max(...list.map(x => x.netOne));
+    const best = [...list].sort((a, b) => b.netMonth - a.netMonth)[0];
+    const worst = [...list].sort((a, b) => a.netMonth - b.netMonth)[0];
+    const sorted = sortMode === 'net_desc' ? [...list].sort((a, b) => b.netOne - a.netOne) : list;
+
+    document.getElementById('quickKpis').innerHTML = `
+      <div class="kpi">
+        <div class="kpi-label">月間想定売上（税込）</div>
+        <div class="kpi-val">${yen(price * qty)}</div>
+        <div class="kpi-sub">${yen(price)} × ${qty}件（年換算 ${yen(price * qty * 12)}）</div>
+      </div>
+      <div class="kpi teal">
+        <div class="kpi-label">最安手数料・最高手取り販路</div>
+        <div class="kpi-val">${best ? esc(best.name) : '—'}</div>
+        <div class="kpi-sub">1件手取り ${best ? yen(best.netOne) : '¥0'}（${best ? best.rate.toFixed(1) : '0.0'}%）</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">販路による年間手取り差（最大）</div>
+        <div class="kpi-val" style="color:var(--amber);">${best && worst ? yen((best.netMonth - worst.netMonth) * 12) : '¥0'}</div>
+        <div class="kpi-sub">${best && worst ? `${esc(best.name)} vs ${esc(worst.name)}` : '—'}</div>
+      </div>
+    `;
+
+    document.getElementById('compareBody').innerHTML = sorted.map(row => {
+      const isBest = price > 0 && row.netOne === maxNetOne;
+      const barW = Math.max(0, Math.min(100, row.rate));
+      return `
+        <tr class="${isBest ? 'best-row' : ''}">
+          <td>
+            <strong>${esc(row.name)}</strong>
+            ${isBest ? ' <span class="badge badge-teal">最高手取り</span>' : ''}
+            <span class="formula-sub">${esc(row.rule)}</span>
+          </td>
+          <td class="num">${yen(row.feeOne)}</td>
+          <td class="num"><strong style="color:${isBest ? 'var(--teal)' : 'var(--ink)'};">${yen(row.netOne)}</strong></td>
+          <td class="bar-cell">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;font-variant-numeric:tabular-nums;">
+              <strong>${row.rate.toFixed(1)}%</strong>
+              <span style="color:var(--ink-3);">手数料率 ${(price > 0 ? 100 - row.rate : 0).toFixed(1)}%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${barW.toFixed(1)}%;"></div></div>
+          </td>
+          <td class="num">
+            <strong>${yen(row.netMonth)}</strong>
+            <span class="formula-sub">${incTrf ? `振込-${yen(row.trf)} (${esc(row.transferNote)})` : esc(row.transferNote)}</span>
+          </td>
+          <td class="num" style="color:${row.profitYear > 200000 ? 'var(--amber)' : 'var(--ink)'};font-weight:700;">
+            ${yen(row.profitYear)}
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    // 20万円ライン判定
+    const judgeId = document.getElementById('judgePlatform').value;
+    const allWithExtra = PLATFORMS.map(p => {
+      const feeOne = price > 0 ? p.calc(price) : 0;
+      const netOne = price - feeOne;
+      const netMonthBeforeTrf = netOne * qty;
+      const trf = incTrf ? p.transferFee(netMonthBeforeTrf) : 0;
+      const profitYear = (netMonthBeforeTrf - trf - monthlyExp) * 12;
+      return { p, profitYear };
+    });
+    const target = allWithExtra.find(x => x.p.id === judgeId) || allWithExtra[0];
+    const over = target.profitYear > 200000;
+    const ratio = Math.max(0, Math.min(100, (target.profitYear / 200000) * 100));
+    const diff = target.profitYear - 200000;
+
+    document.getElementById('judgeResult').innerHTML = `
+      <div style="padding:14px 16px;border-radius:8px;border:1px solid ${over ? 'var(--amber-border)' : 'var(--teal-border)'};background:${over ? '#FFFBF4' : '#F4FAF8'};">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;font-weight:700;color:var(--ink-2);">${esc(target.p.name)} での年間所得目安</span>
+          <span class="badge ${over ? 'badge-amber' : 'badge-teal'}">${over ? '所得税の確定申告が必要目安' : '所得税の申告は原則不要目安'}</span>
+        </div>
+        <div class="num" style="font-size:21px;font-weight:700;margin:4px 0;color:${over ? 'var(--amber)' : 'var(--teal)'};">
+          ${yen(target.profitYear)} <span style="font-size:11.5px;font-weight:500;color:var(--ink-3);">/ 20万円ライン（${diff >= 0 ? '+' : ''}${yen(diff)}）</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill ${over ? 'amber' : ''}" style="width:${ratio.toFixed(1)}%;"></div></div>
+        <p style="margin:0;font-size:11.5px;color:var(--ink-2);line-height:1.5;">
+          ${over
+            ? '年間副業所得が20万円を超えるペースです。年末調整済みの会社員でも、原則として<strong>所得税の確定申告が必要</strong>になります。'
+            : '年間副業所得は20万円以下のペースです。ただし<strong>住民税の申告は原則必要</strong>となる点にご注意ください（医療費控除等で確定申告する場合は合算）。'}
+        </p>
+      </div>
+    `;
+
+    saveInputs();
+  }
+
+  populateJudgeSelect();
+  loadInputs();
+
+  ['unitPrice', 'monthlyQty', 'monthlyExpense', 'includeTransfer', 'showExtraNote', 'sortMode', 'judgePlatform'].forEach(id => {
+    document.getElementById(id).addEventListener('input', render);
+    document.getElementById(id).addEventListener('change', render);
+  });
+
+  document.addEventListener('click', (e) => {
+    const pBtn = e.target.closest('[data-price]');
+    if (pBtn) {
+      document.getElementById('unitPrice').value = pBtn.dataset.price;
+      render();
+      return;
+    }
+    const qBtn = e.target.closest('[data-qty]');
+    if (qBtn) {
+      document.getElementById('monthlyQty').value = qBtn.dataset.qty;
+      render();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
